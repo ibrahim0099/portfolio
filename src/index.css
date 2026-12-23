@@ -131,6 +131,27 @@
     font-size: clamp(3.25rem, min(5.4vw, 9.2vh), 5rem);
   }
 }
+/* About: story photos share one height and are never cropped.
+   Below 1024px they sit in a swipe row at a fixed height; from 1024px each grows by its aspect ratio to fill one row. */
+.story-item {
+  --story-h: clamp(13rem, 52vw, 18rem);
+  width: calc(var(--story-h) * var(--ar));
+}
+@media (min-width: 1024px) {
+  .story-item {
+    width: auto;
+    flex: var(--ar) 1 0%;
+  }
+}
+.story-row {
+  scrollbar-width: thin;
+  scroll-padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .story-row {
+    scroll-padding-inline: 2rem;
+  }
+}
 .hero-halo {
   background: linear-gradient(180deg, #d9e1f8 0%, #e6eaf6 70%, #ebeef6 100%);
 }

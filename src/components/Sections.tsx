@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   BOOKING_URL,
   YOUTUBE_URL,
@@ -19,6 +19,9 @@ import {
 import { images, type Img } from "../images";
 
 const container = "mx-auto w-full max-w-7xl px-5 sm:px-8";
+
+/** Sum of the story photos' aspect ratios, used to size them in one row. */
+const STORY_RATIO_SUM = about.story.reduce((sum, s) => sum + images[s.image].width / images[s.image].height, 0);
 
 function Picture({ img, sizes, className, priority = false }: { img: Img; sizes: string; className?: string; priority?: boolean }) {
   return (
@@ -287,17 +290,39 @@ export function About() {
             <Picture img={images.office} sizes="(min-width: 1280px) 520px, (min-width: 768px) 42vw, (min-width: 640px) 520px, calc(100vw - 40px)" className="mx-auto block h-auto w-full max-w-[520px] rounded-[1.25rem] md:max-w-none" />
           </div>
         </div>
-        {/* Two 2019 photos. From tablet up each figure grows by its image's aspect ratio, so both photos are the same height. */}
-        <div className="mt-10 flex flex-col gap-7 sm:mt-16 sm:flex-row sm:gap-4 lg:gap-5">
-          {[
-            { img: images.event, caption: about.captionEvent, sizes: "(min-width: 1280px) 360px, (min-width: 640px) 30vw, calc(100vw - 40px)" },
-            { img: images.team, caption: about.captionTeam, sizes: "(min-width: 1280px) 850px, (min-width: 640px) 70vw, calc(100vw - 40px)" },
-          ].map(({ img, caption, sizes }) => (
-            <figure key={caption} data-reveal className="min-w-0" style={{ flex: `${(img.width / img.height).toFixed(4)} 1 0%` }}>
-              <Picture img={img} sizes={sizes} className="block h-auto w-full rounded-[1.25rem]" />
-              <figcaption className="mt-3 text-base text-muted">{caption}</figcaption>
-            </figure>
-          ))}
+        {/* Story photos in date order. Never cropped: each figure is as wide as its photo's aspect ratio
+            allows at one shared height. Phones and tablets swipe through them; from 1024px they fill one row. */}
+        <div
+          role="region"
+          aria-label="Photos from 2018 to 2021"
+          tabIndex={0}
+          data-reveal
+          className="story-row -mx-5 mt-10 overflow-x-auto px-5 pb-3 sm:-mx-8 sm:mt-16 sm:px-8 lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0"
+        >
+          <ul className="flex snap-x snap-mandatory gap-3 sm:gap-4 lg:snap-none lg:gap-5">
+            {about.story.map(({ image, caption }) => {
+              const img = images[image];
+              const ratio = img.width / img.height;
+              return (
+                <li
+                  key={caption}
+                  className="story-item shrink-0 snap-start lg:min-w-0 lg:shrink"
+                  style={{ "--ar": ratio.toFixed(4) } as CSSProperties}
+                >
+                  <figure>
+                    <Picture
+                      img={img}
+                      sizes={`(min-width: 1280px) ${Math.round((1216 - 60) * (ratio / STORY_RATIO_SUM))}px, (min-width: 1024px) ${Math.round(
+                        (960 - 60) * (ratio / STORY_RATIO_SUM),
+                      )}px, ${Math.round(288 * ratio)}px`}
+                      className="block h-auto w-full rounded-[1rem] lg:rounded-[1.25rem]"
+                    />
+                    <figcaption className="mt-3 text-[0.9375rem] leading-snug text-muted">{caption}</figcaption>
+                  </figure>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

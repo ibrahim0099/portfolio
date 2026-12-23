@@ -123,13 +123,20 @@ export const breakLine = "Understand the problem. Then build the thing that fixe
 
 export const about = {
   title: "I was building for businesses long before AI was the headline.",
+  // Approved text (update 1). Split into paragraphs only; the words are unchanged.
+  // The 12-person team is the only number here. Never name a company next to it.
   paragraphs: [
     "In 2019 I was at event stands with a small team, talking to business owners about what software could do for them.",
-    "More than five years of building software later, the tools have changed. The job has not: understand the problem, then build the thing that fixes it.",
+    "Since then I have spent more than five years building software and led a 12‑person engineering team. The tools have changed. The job has not: understand the problem, then build the thing that fixes it.",
     "Today I run my own AI products, so I live with the same questions you do: what is worth building, what it costs and whether people use it.",
   ],
-  captionEvent: "With the NerdWare Tech team at LIFT Pakistan, 2019",
-  captionTeam: "NerdWare Tech, 2019",
+  // Story photos, shown as one row in date order.
+  story: [
+    { image: "cohort", caption: "Startup cohort, Islamabad, 2018" },
+    { image: "team", caption: "NerdWare Tech, 2019" },
+    { image: "event", caption: "With the NerdWare Tech team at LIFT Pakistan, 2019" },
+    { image: "launch", caption: "At a product launch, 2021" },
+  ] as const,
 };
 
 // The Videos section stays hidden until there are at least three entries here.

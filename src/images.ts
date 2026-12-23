@@ -12,6 +12,10 @@ import eventSm from "./assets/images/story-event-2019-400.webp";
 import eventLg from "./assets/images/story-event-2019-720.webp";
 import teamSm from "./assets/images/story-team-2019-640.webp";
 import teamLg from "./assets/images/story-team-2019-1280.webp";
+import cohortSm from "./assets/images/story-cohort-2018-480.webp";
+import cohortLg from "./assets/images/story-cohort-2018-960.webp";
+import launchSm from "./assets/images/story-launch-2021-480.webp";
+import launchLg from "./assets/images/story-launch-2021-928.webp";
 import vtSm from "./assets/images/work-virtualtry-680.webp";
 import vtLg from "./assets/images/work-virtualtry-1352.webp";
 import lcSm from "./assets/images/work-lookscraft-680.webp";
@@ -39,6 +43,8 @@ export const images = {
   notes: img(notesSm, 640, notesLg, 960, 960, 720, "Ibrahim reading through printed notes"),
   event: img(eventSm, 400, eventLg, 720, 720, 960, "Ibrahim and two teammates standing behind the NerdWare stand at an event"),
   team: img(teamSm, 640, teamLg, 1280, 1280, 720, "Ibrahim with two members of the NerdWare Tech team in their office"),
+  cohort: img(cohortSm, 480, cohortLg, 960, 960, 640, "Six men in jackets standing together outside an evening event"),
+  launch: img(launchSm, 480, launchLg, 928, 928, 522, "Five men on stage at a product launch, holding a display box together"),
   virtualtry: img(vtSm, 680, vtLg, 1352, 1352, 688, "Screenshot of the VirtualTry website"),
   lookscraft: img(lcSm, 680, lcLg, 1352, 1352, 688, "Screenshot of the LooksCraft website"),
   orzaqo: img(ozSm, 680, ozLg, 1352, 1352, 688, "Screenshot of the Orzaqo website"),
