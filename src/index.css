@@ -125,6 +125,12 @@
     mask-image: radial-gradient(ellipse 50% 95% at 82% 60%, #000 30%, transparent 78%);
   }
 }
+/* Desktop hero must fit one laptop screen, so the headline also scales with screen height. */
+@media (min-width: 1024px) {
+  .hero-title {
+    font-size: clamp(3.25rem, min(5.4vw, 9.2vh), 5rem);
+  }
+}
 .hero-halo {
   background: linear-gradient(180deg, #d9e1f8 0%, #e6eaf6 70%, #ebeef6 100%);
 }

@@ -24,11 +24,11 @@ export function LogoMark({ size = 36, className }: { size?: number; className?: 
 export default function Logo() {
   return (
     <span className="flex items-center gap-2.5">
-      <LogoMark size={36} className="shrink-0" />
+      <LogoMark size={34} className="shrink-0" />
       <span className="leading-tight max-[379px]:sr-only">
-        <span className="block text-[1.0625rem] font-bold tracking-[-0.02em]">Ibrahim Ramzan</span>
+        <span className="block text-[1rem] font-bold tracking-[-0.02em]">Ibrahim Ramzan</span>
         <span className="sr-only">, </span>
-        <span className="hidden text-[0.8125rem] font-medium text-muted min-[480px]:block">AI consultant &amp; builder</span>
+        <span className="hidden text-[0.75rem] font-medium text-muted min-[480px]:block">AI consultant &amp; builder</span>
       </span>
     </span>
   );

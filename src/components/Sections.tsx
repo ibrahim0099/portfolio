@@ -84,17 +84,17 @@ function GroupLabel({ children, className = "" }: { children: ReactNode; classNa
 
 export function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-title" className="hero-bg relative overflow-hidden border-b border-line">
-      <div className={`${container} relative grid items-end gap-8 pt-9 sm:gap-10 sm:pt-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-6 lg:pt-0`}>
-        <div className="flex flex-col lg:self-center lg:py-12 xl:py-14">
-          <h1 id="hero-title" className="text-display font-bold max-[389px]:text-[2.4rem]">
+    <section id="top" aria-labelledby="hero-title" className="hero-bg relative -mt-16 overflow-hidden border-b border-line pt-16">
+      <div className={`${container} relative grid items-end gap-8 pt-8 sm:gap-10 sm:pt-12 lg:min-h-[min(calc(100svh-9.5rem),50rem)] lg:grid-cols-[1.3fr_0.7fr] lg:gap-6 lg:pt-0`}>
+        <div className="flex flex-col lg:self-center lg:py-[clamp(1.5rem,5vh,3.5rem)]">
+          <h1 id="hero-title" className="hero-title text-display font-bold max-[389px]:text-[2.4rem]">
             <span className="block">{hero.headlineFirst}</span> {hero.headlineStart}
             <span className="text-accent">{hero.headlineAccent}</span>
             {hero.headlineEnd}
           </h1>
-          <p className="mt-5 max-w-[34rem] text-lead text-muted sm:mt-6 xl:max-w-[40rem]">{hero.text}</p>
-          <div className="mt-7 flex flex-col items-start gap-x-7 gap-y-4 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center sm:mt-9">
-            <a href={BOOKING_URL} className="btn btn-xl w-full min-[480px]:w-auto">
+          <p className="mt-5 max-w-[34rem] text-lead text-muted sm:mt-6 lg:mt-[clamp(1rem,2.6vh,1.5rem)] lg:max-w-[40rem] lg:text-[1.25rem]">{hero.text}</p>
+          <div className="mt-7 flex flex-col items-start gap-x-7 gap-y-4 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center sm:mt-9 lg:mt-[clamp(1.25rem,3.6vh,2.25rem)]">
+            <a href={BOOKING_URL} className="btn btn-xl w-full min-[480px]:w-auto lg:h-14">
               {hero.primary}
               <ArrowRight />
             </a>
@@ -102,19 +102,19 @@ export function Hero() {
               {hero.secondary}
             </a>
           </div>
-          <p className="mt-4 text-base text-muted">{hero.note}</p>
+          <p className="mt-4 text-base text-muted lg:mt-3">{hero.note}</p>
           {/* Proof row: under the buttons on phones and tablets, above the headline on desktop */}
-          <dl className="mt-9 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-line pt-6 sm:mt-10 sm:grid-cols-3 lg:order-first lg:mb-8 lg:mt-0 lg:border-0 lg:pt-0 xl:flex xl:gap-x-7">
+          <dl className="mt-9 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-line pt-6 sm:mt-10 sm:grid-cols-3 lg:order-first lg:mb-[clamp(1.25rem,3.6vh,2.25rem)] lg:mt-0 lg:border-0 lg:pt-0 xl:flex xl:gap-x-7">
             {hero.proof.map((p, i) => (
               <div key={p.big} className={`flex flex-col-reverse justify-end ${i > 0 ? "sm:border-l sm:border-line sm:pl-6 xl:pl-7" : ""}`}>
                 <dt className="mt-1 text-[0.9375rem] leading-snug text-muted lg:text-[0.875rem] xl:whitespace-nowrap xl:text-[0.9375rem]">{p.small}</dt>
-                <dd className="text-[1.3125rem] font-bold leading-tight tracking-[-0.025em] sm:text-[1.375rem] xl:text-[1.625rem]">{p.big}</dd>
+                <dd className="text-[1.3125rem] font-bold leading-tight tracking-[-0.025em] sm:text-[1.375rem] xl:text-[1.5rem]">{p.big}</dd>
               </div>
             ))}
           </dl>
         </div>
         {/* Cut-out portrait on a soft blue halo. Its bottom edge lines up with the section edge. */}
-        <div className="relative mx-auto w-full max-w-[400px] sm:max-w-[460px] lg:-mr-4 lg:max-w-none lg:pt-10 xl:-mr-10 xl:w-[108%]">
+        <div className="relative mx-auto w-full max-w-[400px] sm:max-w-[460px] lg:-mr-4 lg:justify-self-end lg:w-[112%] lg:max-w-[min(112%,calc(100svh-10rem))] lg:pt-6 xl:-mr-10">
           <div aria-hidden="true" className="hero-halo absolute inset-x-[2%] bottom-0 top-[20%] rounded-t-full" />
           <Picture img={images.hero} sizes="(min-width: 1280px) 560px, (min-width: 1024px) 40vw, (min-width: 640px) 460px, 400px" priority className="relative block h-auto w-full" />
         </div>
