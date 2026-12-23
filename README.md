@@ -27,9 +27,8 @@ npm run preview  # serve the production build
 ## Community link
 
 `COMMUNITY_URL` in `src/content.ts` holds the address of the free Skool community. While it is empty,
-every "Join the free community" button shows "Opening soon" and cannot be clicked. A production build
-on Vercel (`VERCEL_ENV=production`) fails while it is empty, so the site cannot go live without it.
-Preview builds still work.
+every "Join the free community" button shows "Opening soon" and cannot be clicked. Paste the Skool
+address there when the group opens and every button becomes a link.
 
 ## Photos of me at work
 

@@ -8,8 +8,7 @@ export const YOUTUBE_URL = "https://www.youtube.com/@IbrahimRamzanAI";
 /**
  * Address of the free Skool community. Leave empty until the group is open:
  * every "Join the free community" button then shows "Opening soon" and cannot be clicked.
- * A production build on Vercel fails while this is empty (see scripts/prerender.mjs),
- * so the site cannot go live without it.
+ * Paste the Skool address here when the group opens; all buttons become links.
  */
 export const COMMUNITY_URL = "";
 
