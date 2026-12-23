@@ -29,6 +29,29 @@
   --color-card: #fcfbf8;
   --color-sand: #ebe5da;
   --color-line: rgb(20 22 26 / 0.12);
+
+  /* Fluid type scale: sizes grow smoothly with the screen instead of jumping at breakpoints.
+     Smallest value is for a 360px phone, largest for 1440px and up. */
+  --text-display: clamp(2.625rem, 1.6rem + 4.4vw, 5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.04em;
+  --text-h2: clamp(2.125rem, 1.55rem + 2.4vw, 3.75rem);
+  --text-h2--line-height: 1.04;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h2-long: clamp(2rem, 1.55rem + 1.8vw, 3.25rem);
+  --text-h2-long--line-height: 1.06;
+  --text-h2-long--letter-spacing: -0.032em;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.55vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.022em;
+  --text-statement: clamp(1.1875rem, 1.1rem + 0.3vw, 1.3125rem);
+  --text-statement--line-height: 1.42;
+  --text-statement--letter-spacing: -0.012em;
+  --text-lead: clamp(1.1875rem, 1.08rem + 0.45vw, 1.375rem);
+  --text-lead--line-height: 1.55;
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.14em;
 }
 
 @layer base {
@@ -48,8 +71,11 @@
   h1, h2, h3 {
     text-wrap: balance;
   }
-  p {
+  p, li, dd, dt, figcaption {
     text-wrap: pretty;
+  }
+  h1, h2, h3, .btn {
+    font-kerning: normal;
   }
   ::selection {
     background: rgb(31 63 191 / 0.18);
@@ -90,7 +116,7 @@
   -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 85%, #000 25%, transparent 80%);
   mask-image: radial-gradient(ellipse 80% 55% at 50% 85%, #000 25%, transparent 80%);
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .hero-bg::before {
     background:
       radial-gradient(ellipse 30% 60% at 80% 70%, rgb(31 63 191 / 0.13), transparent 70%),
@@ -109,6 +135,12 @@
   transform-origin: center;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .btn svg {
+    transition: transform 0.2s ease;
+  }
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
   .logo-spark {
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
@@ -119,6 +151,13 @@
 }
 
 @layer components {
+  /* One vertical rhythm for every section */
+  .section-y {
+    padding-block: clamp(4rem, 2.75rem + 4vw, 6.5rem);
+  }
+  .section-gap {
+    margin-top: clamp(2.25rem, 1.6rem + 2.2vw, 3.5rem);
+  }
   .btn {
     display: inline-flex;
     align-items: center;
@@ -129,11 +168,15 @@
     color: #fff;
     font-weight: 600;
     line-height: 1;
+    letter-spacing: -0.01em;
     white-space: nowrap;
     transition: background-color 0.15s ease;
   }
   .btn:hover {
     background: var(--color-accent-dark);
+  }
+  .btn svg {
+    flex-shrink: 0;
   }
   .btn-sm {
     height: 2.5rem;

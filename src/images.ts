@@ -1,5 +1,6 @@
 // Web copies of the photos in the website kit (WebP, resized, never upscaled).
 import heroSm from "./assets/images/hero-portrait-560.webp";
+import heroMd from "./assets/images/hero-portrait-800.webp";
 import heroLg from "./assets/images/hero-portrait-1080.webp";
 import ctaSm from "./assets/images/cta-portrait-420.webp";
 import ctaLg from "./assets/images/cta-portrait-670.webp";
@@ -29,7 +30,10 @@ const img = (sm: string, smW: number, lg: string, lgW: number, width: number, he
 });
 
 export const images = {
-  hero: img(heroSm, 560, heroLg, 1080, 1080, 1075, "Ibrahim Ramzan smiling, in a navy shirt"),
+  hero: {
+    ...img(heroSm, 560, heroLg, 1080, 1080, 1075, "Ibrahim Ramzan smiling, in a navy shirt"),
+    srcSet: `${heroSm} 560w, ${heroMd} 800w, ${heroLg} 1080w`,
+  },
   cta: img(ctaSm, 420, ctaLg, 670, 670, 830, "Ibrahim Ramzan in a navy suit and blue tie"),
   office: img(officeSm, 480, officeLg, 768, 768, 960, "Ibrahim Ramzan sitting by an office window"),
   notes: img(notesSm, 640, notesLg, 960, 960, 720, "Ibrahim reading through printed notes"),

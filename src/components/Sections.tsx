@@ -57,34 +57,44 @@ function ArrowRight() {
   );
 }
 
-function Section({ id, title, children, intro }: { id?: string; title: string; intro?: ReactNode; children: ReactNode }) {
+function Section({ id, title, children, intro, band = false }: { id?: string; title: string; intro?: ReactNode; children: ReactNode; band?: boolean }) {
   const headingId = `${id ?? title.toLowerCase().replace(/[^a-z]+/g, "-")}-title`;
   return (
-    <section id={id} aria-labelledby={headingId} className="py-16 sm:py-28">
+    <section id={id} aria-labelledby={headingId} className={`section-y ${band ? "border-y border-line bg-card" : ""}`}>
       <div className={container}>
-        <h2 id={headingId} data-reveal className="max-w-3xl text-4xl font-bold leading-[1.03] tracking-[-0.035em] sm:text-5xl lg:text-6xl">
+        <h2 id={headingId} data-reveal className="max-w-3xl text-h2 font-bold">
           {title}
         </h2>
         {intro}
-        <div className="mt-10 sm:mt-14">{children}</div>
+        <div className="section-gap">{children}</div>
       </div>
     </section>
+  );
+}
+
+/** Small uppercase label with a rule that runs to the right edge. */
+function GroupLabel({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <h3 data-reveal className={`mb-4 flex items-center gap-4 text-eyebrow font-semibold uppercase text-muted sm:mb-5 ${className}`}>
+      {children}
+      <span aria-hidden="true" className="h-px flex-1 bg-line" />
+    </h3>
   );
 }
 
 export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="hero-bg relative overflow-hidden border-b border-line">
-      <div className={`${container} relative grid items-end gap-10 pt-10 sm:pt-14 md:grid-cols-[1.25fr_0.75fr] md:gap-6 md:pt-0`}>
-        <div className="flex flex-col md:self-center md:py-14 lg:py-16">
-          <h1 id="hero-title" className="text-[2.9rem] font-bold leading-[1.0] tracking-[-0.045em] sm:text-[4rem] lg:text-[4.6rem] xl:text-[5rem]">
-            {hero.headlineStart}
+      <div className={`${container} relative grid items-end gap-8 pt-9 sm:gap-10 sm:pt-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-6 lg:pt-0`}>
+        <div className="flex flex-col lg:self-center lg:py-12 xl:py-14">
+          <h1 id="hero-title" className="text-display font-bold max-[389px]:text-[2.4rem]">
+            <span className="block">{hero.headlineFirst}</span> {hero.headlineStart}
             <span className="text-accent">{hero.headlineAccent}</span>
             {hero.headlineEnd}
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted sm:mt-7 sm:text-xl">{hero.text}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 sm:mt-9">
-            <a href={BOOKING_URL} className="btn btn-xl">
+          <p className="mt-5 max-w-[34rem] text-lead text-muted sm:mt-6 xl:max-w-[40rem]">{hero.text}</p>
+          <div className="mt-7 flex flex-col items-start gap-x-7 gap-y-4 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center sm:mt-9">
+            <a href={BOOKING_URL} className="btn btn-xl w-full min-[480px]:w-auto">
               {hero.primary}
               <ArrowRight />
             </a>
@@ -93,20 +103,20 @@ export function Hero() {
             </a>
           </div>
           <p className="mt-4 text-base text-muted">{hero.note}</p>
-          {/* Proof row: shown under the buttons on phones, above the headline from tablet up */}
-          <dl className="mt-10 grid grid-cols-1 gap-4 border-t border-line pt-6 min-[480px]:grid-cols-3 md:order-first md:mt-0 md:mb-8 md:border-0 md:pt-0">
-            {hero.proof.map((p) => (
-              <div key={p.big} className="flex flex-col-reverse justify-end">
-                <dt className="mt-1 text-[0.9375rem] leading-snug text-muted">{p.small}</dt>
-                <dd className="text-[1.375rem] font-bold leading-tight tracking-[-0.03em] sm:text-2xl lg:text-[1.75rem]">{p.big}</dd>
+          {/* Proof row: under the buttons on phones and tablets, above the headline on desktop */}
+          <dl className="mt-9 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-line pt-6 sm:mt-10 sm:grid-cols-3 lg:order-first lg:mb-8 lg:mt-0 lg:border-0 lg:pt-0 xl:flex xl:gap-x-7">
+            {hero.proof.map((p, i) => (
+              <div key={p.big} className={`flex flex-col-reverse justify-end ${i > 0 ? "sm:border-l sm:border-line sm:pl-6 xl:pl-7" : ""}`}>
+                <dt className="mt-1 text-[0.9375rem] leading-snug text-muted lg:text-[0.875rem] xl:whitespace-nowrap xl:text-[0.9375rem]">{p.small}</dt>
+                <dd className="text-[1.3125rem] font-bold leading-tight tracking-[-0.025em] sm:text-[1.375rem] xl:text-[1.625rem]">{p.big}</dd>
               </div>
             ))}
           </dl>
         </div>
         {/* Cut-out portrait on a soft blue halo. Its bottom edge lines up with the section edge. */}
-        <div className="relative mx-auto w-full max-w-[420px] md:-mr-4 md:max-w-none md:pt-10 lg:-mr-10 lg:w-[108%]">
+        <div className="relative mx-auto w-full max-w-[400px] sm:max-w-[460px] lg:-mr-4 lg:max-w-none lg:pt-10 xl:-mr-10 xl:w-[108%]">
           <div aria-hidden="true" className="hero-halo absolute inset-x-[2%] bottom-0 top-[20%] rounded-t-full" />
-          <Picture img={images.hero} sizes="(min-width: 1024px) 560px, (min-width: 768px) 45vw, 420px" priority className="relative block h-auto w-full" />
+          <Picture img={images.hero} sizes="(min-width: 1280px) 560px, (min-width: 1024px) 40vw, (min-width: 640px) 460px, 400px" priority className="relative block h-auto w-full" />
         </div>
       </div>
     </section>
@@ -116,12 +126,12 @@ export function Hero() {
 export function BuiltStrip() {
   return (
     <div className="border-b border-line bg-card">
-      <div className={`${container} flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:gap-10 sm:py-7`}>
-        <p className="shrink-0 text-sm font-semibold uppercase tracking-[0.12em] text-muted">{builtStrip.label}</p>
-        <ul className="flex flex-wrap items-center gap-x-8 gap-y-2 sm:gap-x-14">
+      <div className={`${container} flex flex-col gap-2.5 py-5 sm:flex-row sm:items-center sm:gap-10 sm:py-7`}>
+        <p className="shrink-0 text-eyebrow font-semibold uppercase text-muted">{builtStrip.label}</p>
+        <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 min-[390px]:gap-x-6 sm:gap-x-12 lg:gap-x-14">
           {builtStrip.names.map((n) => (
             <li key={n}>
-              <a href="#work" className="text-2xl font-bold tracking-[-0.03em] text-ink/75 transition-colors hover:text-ink sm:text-[1.75rem]">
+              <a href="#work" className="text-[1.25rem] font-bold tracking-[-0.03em] text-ink/75 min-[390px]:text-[1.375rem] transition-colors hover:text-ink sm:text-[1.625rem] lg:text-[1.75rem]">
                 {n}
               </a>
             </li>
@@ -134,12 +144,12 @@ export function BuiltStrip() {
 
 function CallBlock({ text, button, note }: { text: string; button: string; note?: string }) {
   return (
-    <div data-reveal className="mt-12 flex flex-col gap-5 rounded-[1.25rem] border border-line bg-card p-7 sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+    <div data-reveal className="section-gap flex flex-col gap-5 rounded-[1.25rem] border border-line bg-card p-6 sm:p-8 md:flex-row md:items-center md:justify-between md:gap-10 lg:px-10">
       <div>
-        <p className="text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-[1.75rem]">{text}</p>
+        <p className="text-h3 font-bold">{text}</p>
         {note && <p className="mt-2 text-base text-muted">{note}</p>}
       </div>
-      <a href={BOOKING_URL} className="btn btn-lg shrink-0 self-start sm:self-auto">
+      <a href={BOOKING_URL} className="btn btn-lg w-full shrink-0 min-[480px]:w-auto min-[480px]:self-start md:self-auto">
         {button}
         <ArrowRight />
       </a>
@@ -153,29 +163,23 @@ export function Problems() {
       id="is-this-you"
       title={problems.title}
       intro={
-        <p data-reveal className="mt-5 max-w-2xl text-lg text-muted sm:text-xl">
+        <p data-reveal className="mt-4 max-w-[38rem] text-lead text-muted sm:mt-5">
           {problems.intro}
         </p>
       }
     >
-      <h3 data-reveal className="mb-5 flex items-center gap-4 text-sm font-semibold uppercase tracking-[0.12em] text-muted">
-        {problems.todayLabel}
-        <span aria-hidden="true" className="h-px flex-1 bg-line" />
-      </h3>
-      <ul className="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
+      <GroupLabel>{problems.todayLabel}</GroupLabel>
+      <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
         {problems.today.map((p) => (
-          <li key={p} data-reveal className="card p-7 text-xl font-medium leading-snug tracking-[-0.01em] sm:p-8">
+          <li key={p} data-reveal className="card p-6 text-statement font-medium sm:p-7 lg:p-8">
             {p}
           </li>
         ))}
       </ul>
-      <h3 data-reveal className="mb-5 mt-12 flex items-center gap-4 text-sm font-semibold uppercase tracking-[0.12em] text-muted sm:mt-14">
-        {problems.nextLabel}
-        <span aria-hidden="true" className="h-px flex-1 bg-line" />
-      </h3>
-      <ul className="grid gap-4 md:grid-cols-3 md:gap-5">
+      <GroupLabel className="mt-10 sm:mt-14">{problems.nextLabel}</GroupLabel>
+      <ul className="grid gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-5">
         {problems.next.map((p) => (
-          <li key={p} data-reveal className="rounded-[1.25rem] bg-ink p-7 text-xl font-medium leading-snug tracking-[-0.01em] text-paper sm:p-8">
+          <li key={p} data-reveal className="rounded-[1.25rem] bg-ink p-6 text-statement font-medium text-paper sm:p-7 lg:p-8">
             {p}
           </li>
         ))}
@@ -187,12 +191,15 @@ export function Problems() {
 
 export function Services() {
   return (
-    <Section id="services" title={services.title}>
-      <ul className="grid gap-4 md:grid-cols-2 md:gap-5">
-        {services.items.map((s) => (
-          <li key={s.name} data-reveal className="card flex flex-col p-7 sm:p-9">
-            <h3 className="text-2xl font-semibold tracking-[-0.02em]">{s.name}</h3>
-            <p className="mt-3 text-muted">{s.text}</p>
+    <Section id="services" title={services.title} band>
+      <ul className="grid gap-3 sm:gap-4 md:grid-cols-2 lg:gap-5">
+        {services.items.map((s, i) => (
+          <li key={s.name} data-reveal className="flex flex-col rounded-[1.25rem] border border-line bg-paper p-6 sm:p-8 lg:p-9">
+            <span aria-hidden="true" className="text-base font-semibold tabular-nums text-accent">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3 className="mt-3 text-h3 font-semibold sm:mt-4">{s.name}</h3>
+            <p className="mt-2.5 max-w-[30rem] text-muted">{s.text}</p>
           </li>
         ))}
       </ul>
@@ -203,13 +210,16 @@ export function Services() {
 export function Steps() {
   return (
     <Section id="how-it-works" title={steps.title}>
-      <ol className="grid gap-4 md:grid-cols-3 md:gap-5">
+      <ol className="grid gap-8 md:grid-cols-3 md:gap-6 lg:gap-10">
         {steps.items.map((s, i) => (
-          <li key={s} data-reveal className="border-t border-ink/80 pt-6">
-            <span aria-hidden="true" className="text-base font-semibold text-muted">
-              Step {i + 1}
+          <li key={s} data-reveal className="grid grid-cols-[2.25rem_1fr] gap-x-3 border-t border-ink/80 pt-5 md:block md:pt-6">
+            <span aria-hidden="true" className="text-[2.5rem] font-bold leading-none tracking-[-0.04em] text-accent tabular-nums md:text-[3.25rem]">
+              {i + 1}
             </span>
-            <p className="mt-3 text-xl leading-snug tracking-[-0.01em]">{s}</p>
+            <p className="text-statement md:mt-5">
+              <span className="sr-only">Step {i + 1}: </span>
+              {s}
+            </p>
           </li>
         ))}
       </ol>
@@ -221,16 +231,16 @@ export function Steps() {
 export function Work() {
   return (
     <Section id="work" title={work.title}>
-      <ul className="grid gap-8 sm:gap-10">
+      <ul className="grid gap-5 sm:gap-8">
         {work.items.map((w) => (
           <li key={w.name} data-reveal className="card overflow-hidden">
             <div className="border-b border-line bg-paper">
               <Picture img={images[w.image]} sizes="(min-width: 1152px) 1088px, calc(100vw - 40px)" className="block h-auto w-full" />
             </div>
-            <div className="flex flex-col gap-4 p-7 sm:flex-row sm:items-end sm:justify-between sm:gap-10 sm:p-9">
+            <div className="flex flex-col gap-4 p-6 sm:p-8 md:flex-row md:items-end md:justify-between md:gap-10 lg:px-10">
               <div>
-                <h3 className="text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">{w.name}</h3>
-                <p className="mt-2 max-w-2xl text-muted">{w.text}</p>
+                <h3 className="text-h3 font-semibold">{w.name}</h3>
+                <p className="mt-2 max-w-[36rem] text-muted">{w.text}</p>
               </div>
               <a href={w.url} target="_blank" rel="noopener noreferrer" className="text-link inline-flex shrink-0 items-center gap-1.5">
                 {w.domain}
@@ -247,10 +257,10 @@ export function Work() {
 
 export function WideBreak() {
   return (
-    <div className={`${container} pb-4`}>
+    <div className={`${container} pb-2`}>
       <figure data-reveal className="relative mx-auto max-w-[960px]">
         <Picture img={images.notes} sizes="(min-width: 1000px) 960px, calc(100vw - 40px)" className="block h-auto w-full rounded-[1.25rem]" />
-        <figcaption className="mt-5 text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink md:absolute md:left-10 md:top-1/2 md:mt-0 md:max-w-[17rem] md:-translate-y-1/2 md:text-[2rem] lg:left-14 lg:max-w-[19rem] lg:text-4xl">
+        <figcaption className="mt-5 text-h3 font-semibold text-ink md:absolute md:left-10 md:top-1/2 md:mt-0 md:max-w-[17rem] md:-translate-y-1/2 md:text-[2rem] md:leading-[1.15] lg:left-14 lg:max-w-[19rem] lg:text-[2.25rem]">
           {breakLine}
         </figcaption>
       </figure>
@@ -260,32 +270,34 @@ export function WideBreak() {
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="py-16 sm:py-28">
+    <section id="about" aria-labelledby="about-title" className="section-y">
       <div className={container}>
-        <div className="grid gap-10 md:grid-cols-[5fr_6fr] md:gap-14 lg:gap-20">
+        <div className="grid gap-8 md:grid-cols-[5fr_6fr] md:gap-12 lg:gap-20">
           <div data-reveal className="md:order-2 md:self-center">
-            <h2 id="about-title" className="text-4xl font-bold leading-[1.03] tracking-[-0.035em] sm:text-5xl">
+            <h2 id="about-title" className="text-h2-long font-bold">
               {about.title}
             </h2>
-            <div className="mt-8 space-y-5 text-muted sm:text-[1.1875rem]">
+            <div className="mt-6 max-w-[36rem] space-y-5 text-muted sm:mt-8 lg:text-[1.1875rem]">
               {about.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
           </div>
           <div data-reveal className="md:order-1">
-            <Picture img={images.office} sizes="(min-width: 1152px) 470px, (min-width: 768px) 42vw, calc(100vw - 40px)" className="block h-auto w-full rounded-[1.25rem]" />
+            <Picture img={images.office} sizes="(min-width: 1280px) 520px, (min-width: 768px) 42vw, (min-width: 640px) 520px, calc(100vw - 40px)" className="mx-auto block h-auto w-full max-w-[520px] rounded-[1.25rem] md:max-w-none" />
           </div>
         </div>
-        <div className="mt-12 grid gap-8 sm:mt-16 sm:grid-cols-[3fr_7fr] sm:gap-5">
-          <figure data-reveal>
-            <Picture img={images.event} sizes="(min-width: 1152px) 320px, (min-width: 640px) 30vw, calc(100vw - 40px)" className="block h-auto w-full rounded-[1.25rem]" />
-            <figcaption className="mt-3 text-base text-muted">{about.captionEvent}</figcaption>
-          </figure>
-          <figure data-reveal>
-            <Picture img={images.team} sizes="(min-width: 1152px) 760px, (min-width: 640px) 70vw, calc(100vw - 40px)" className="block h-auto w-full rounded-[1.25rem]" />
-            <figcaption className="mt-3 text-base text-muted">{about.captionTeam}</figcaption>
-          </figure>
+        {/* Two 2019 photos. From tablet up each figure grows by its image's aspect ratio, so both photos are the same height. */}
+        <div className="mt-10 flex flex-col gap-7 sm:mt-16 sm:flex-row sm:gap-4 lg:gap-5">
+          {[
+            { img: images.event, caption: about.captionEvent, sizes: "(min-width: 1280px) 360px, (min-width: 640px) 30vw, calc(100vw - 40px)" },
+            { img: images.team, caption: about.captionTeam, sizes: "(min-width: 1280px) 850px, (min-width: 640px) 70vw, calc(100vw - 40px)" },
+          ].map(({ img, caption, sizes }) => (
+            <figure key={caption} data-reveal className="min-w-0" style={{ flex: `${(img.width / img.height).toFixed(4)} 1 0%` }}>
+              <Picture img={img} sizes={sizes} className="block h-auto w-full rounded-[1.25rem]" />
+              <figcaption className="mt-3 text-base text-muted">{caption}</figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
@@ -336,14 +348,19 @@ export function Videos() {
 
 export function FinalCta() {
   return (
-    <section aria-labelledby="cta-title" className="pb-20 pt-4 sm:pb-28">
+    <section aria-labelledby="cta-title" className="pb-16 pt-4 sm:pb-24">
       <div className={container}>
         <div data-reveal className="grid items-end overflow-hidden rounded-[1.75rem] border border-line bg-sand md:grid-cols-[1.2fr_0.8fr]">
-          <div className="px-7 pb-4 pt-12 sm:px-12 sm:pt-16 md:self-center md:py-16 lg:px-16">
-            <h2 id="cta-title" className="text-4xl font-bold leading-[1.03] tracking-[-0.035em] sm:text-5xl lg:text-6xl">
-              {finalCta.title}
+          <div className="px-6 pb-4 pt-10 sm:px-12 sm:pt-14 md:self-center md:py-16 lg:px-16">
+            <h2 id="cta-title" className="text-h2 font-bold">
+              {finalCta.title.split(/(?<=\.) /).map((part, i) => (
+                <span key={part} className="sm:block">
+                  {i > 0 && " "}
+                  {part}
+                </span>
+              ))}
             </h2>
-            <a href={BOOKING_URL} className="btn btn-xl mt-8 sm:mt-10">
+            <a href={BOOKING_URL} className="btn btn-xl mt-7 w-full min-[480px]:w-auto sm:mt-9">
               {finalCta.button}
               <ArrowRight />
             </a>
@@ -364,10 +381,10 @@ export function Footer() {
           © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Ibrahim Ramzan
         </p>
         <nav aria-label="Social">
-          <ul className="flex flex-wrap gap-x-6 gap-y-1 text-base">
+          <ul className="grid grid-cols-3 gap-x-6 gap-y-1 text-base min-[480px]:flex min-[480px]:flex-wrap">
             {socials.map((s) => (
               <li key={s.label}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer me" className="inline-block min-w-6 py-2 text-center text-muted underline-offset-4 transition-colors hover:text-ink hover:underline">
+                <a href={s.url} target="_blank" rel="noopener noreferrer me" className="inline-block min-w-6 py-2 text-muted underline-offset-4 transition-colors hover:text-ink hover:underline">
                   {s.label}
                   <NewTab />
                 </a>

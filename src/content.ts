@@ -11,14 +11,16 @@ export const nav = [
 
 export const hero = {
   // The highlighted part of the headline is rendered in the accent colour.
-  headlineStart: "Everyone says you need AI. I'll show you where it ",
+  // Each sentence starts on its own line from tablet width up.
+  headlineFirst: "Everyone says you need AI.",
+  headlineStart: "I’ll show you where it ",
   headlineAccent: "pays off",
   headlineEnd: ".",
-  text: "I'm Ibrahim, an AI consultant and builder. I help you decide what to automate and what to leave alone. Then I build it.",
+  text: "I’m Ibrahim, an AI consultant and builder. I help you decide what to automate and what to leave alone. Then I build it.",
   primary: "Book a free call",
-  secondary: "See what I've built",
+  secondary: "See what I’ve built",
   // The booking page (cal.com/ibrahim-ramzan) offers free 15 and 30 minute calls.
-  note: "Free call, 15 or 30 minutes. If AI is the wrong answer, I'll tell you.",
+  note: "Free call, 15 or 30 minutes. If AI is the wrong answer, I’ll tell you.",
   // Proof row. Every line here must stay true: no invented numbers.
   proof: [
     { big: "Since 2019", small: "building software for businesses" },
@@ -85,13 +87,13 @@ export const steps = {
   title: "How it works",
   items: [
     "Tell me the problem. No technical words needed.",
-    "You get a clear plan. If AI is the wrong answer, I'll tell you before you spend money on it.",
+    "You get a clear plan. If AI is the wrong answer, I’ll tell you before you spend money on it.",
     "I build it, test it with your team and show you how to run it.",
   ],
 };
 
 export const work = {
-  title: "Things I've built",
+  title: "Things I’ve built",
   items: [
     {
       name: "VirtualTry",
@@ -136,7 +138,7 @@ export const videos: { id: string; title: string }[] = [];
 export const MIN_VIDEOS_TO_SHOW = 3;
 
 export const finalCta = {
-  title: "Bring the problem. I'll bring the plan.",
+  title: "Bring the problem. I’ll bring the plan.",
   button: "Book a free call",
   note: "Free call, 15 or 30 minutes. You talk to me, not a sales team.",
 };
