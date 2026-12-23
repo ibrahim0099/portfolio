@@ -1,0 +1,60 @@
+import { useEffect, useState } from "react";
+import { BOOKING_URL, nav } from "../content";
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/92 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-5 sm:px-8">
+        <a href="#top" className="mr-auto text-[1.0625rem] font-semibold tracking-tight" onClick={() => setOpen(false)}>
+          Ibrahim Ramzan
+        </a>
+        <nav aria-label="Main" className="hidden md:block">
+          <ul className="flex items-center gap-8 text-base text-muted">
+            {nav.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} className="transition-colors hover:text-ink">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <a href={BOOKING_URL} className="btn btn-sm md:ml-6">
+          Book a call
+        </a>
+        <button
+          type="button"
+          className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-full md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
+          </svg>
+        </button>
+      </div>
+      <nav id="mobile-nav" aria-label="Mobile" hidden={!open} className="border-t border-line md:hidden">
+        <ul className="mx-auto max-w-6xl px-5 py-2">
+          {nav.map((item) => (
+            <li key={item.href}>
+              <a href={item.href} className="block py-3 text-lg" onClick={() => setOpen(false)}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+  );
+}
