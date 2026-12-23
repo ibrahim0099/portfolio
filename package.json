@@ -1,30 +1,23 @@
 {
-  "name": "ibrahim-portfolio",
+  "name": "ibrahimramzan-com",
   "private": true,
   "version": "1.0.0",
-  "description": "Responsive 3D developer portfolio: React, Three.js, Tailwind",
+  "description": "ibrahimramzan.com: AI consultant and builder",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
-    "framer-motion": "^14.13.0",
-    "lucide-react": "^1.72.0",
-    "maath": "^0.10.8",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "three": "^0.187.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",

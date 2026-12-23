@@ -1,23 +1,37 @@
-// Animated "IR" monogram: rotating dashed hex ring + counter-orbiting nodes (echoes the 3D core in the hero)
-export default function Logo({ size = 40 }: { size?: number }) {
+import { tagline } from "../content";
+
+/**
+ * "iR" monogram. The dot of the i is a small spark: the AI part sits on top of
+ * a plain, solid build. Same drawing as public/favicon.svg.
+ */
+export function LogoMark({ size = 36, className }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" aria-label="Ibrahim Ramzan logo" className="group">
-      <defs>
-        <linearGradient id="lg" x1="0" y1="0" x2="48" y2="48">
-          <stop stopColor="#5eead4" /><stop offset=".55" stopColor="#a78bfa" /><stop offset="1" stopColor="#f0abfc" />
-        </linearGradient>
-      </defs>
-      <g style={{ transformOrigin: "24px 24px", animation: "spin 14s linear infinite" }}>
-        <polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" stroke="url(#lg)" strokeWidth="1.5" strokeDasharray="5 4" />
-      </g>
-      <polygon points="24,8 38,16 38,32 24,40 10,32 10,16" fill="#0c0e1c" stroke="url(#lg)" strokeWidth="1.2" />
-      <text x="24" y="29.5" textAnchor="middle" fontFamily="Space Grotesk, sans-serif" fontWeight="700" fontSize="16" fill="url(#lg)">IR</text>
-      <g style={{ transformOrigin: "24px 24px", animation: "spin 5s linear infinite reverse" }}>
-        <circle cx="24" cy="3" r="2.2" fill="#5eead4" />
-      </g>
-      <g style={{ transformOrigin: "24px 24px", animation: "spin 8s linear infinite" }}>
-        <circle cx="42" cy="34.5" r="1.8" fill="#f0abfc" />
+    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className={className}>
+      <rect width="40" height="40" rx="11" fill="#1F3FBF" />
+      <g transform="translate(0 1.2)">
+        <path
+          className="logo-spark"
+          d="M12.5 7.2l1.15 2.65 2.65 1.15-2.65 1.15-1.15 2.65-1.15-2.65-2.65-1.15 2.65-1.15z"
+          fill="#F6F3EE"
+        />
+        <rect x="10.5" y="17" width="4" height="13" rx="2" fill="#F6F3EE" />
+        <rect x="18.5" y="10" width="4" height="20" rx="2" fill="#F6F3EE" />
+        <path d="M20.5 12h4.25a4.75 4.75 0 0 1 0 9.5H20.5" fill="none" stroke="#F6F3EE" strokeWidth="4" strokeLinejoin="round" />
+        <path d="M24.6 21.5l5 7.4" stroke="#F6F3EE" strokeWidth="4" strokeLinecap="round" />
       </g>
     </svg>
+  );
+}
+
+export default function Logo() {
+  return (
+    <span className="flex items-center gap-2.5">
+      <LogoMark size={34} className="shrink-0" />
+      <span className="leading-tight max-[379px]:sr-only">
+        <span className="block text-[1rem] font-bold tracking-[-0.02em]">Ibrahim Ramzan</span>
+        <span className="sr-only">, </span>
+        <span className="hidden text-[0.75rem] font-medium text-muted min-[480px]:block">{tagline}</span>
+      </span>
+    </span>
   );
 }
