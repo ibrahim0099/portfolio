@@ -1,0 +1,14 @@
+{
+  "name": "Ibrahim Ramzan | AI builder, consultant and teacher",
+  "short_name": "Ibrahim Ramzan",
+  "description": "I build AI products, help business owners use AI where it pays off, and share how it is really built.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F6F3EE",
+  "theme_color": "#F6F3EE",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

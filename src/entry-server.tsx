@@ -10,5 +10,6 @@ export function render() {
   );
 }
 
-// Read by scripts/prerender.mjs to stop a production build without the community link.
+// Read by scripts/prerender.mjs.
 export { COMMUNITY_URL } from "./content";
+export { jsonLd, llmsTxt, sitemapXml } from "./site-data";
