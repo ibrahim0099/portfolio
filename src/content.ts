@@ -156,12 +156,12 @@ export const about = {
     "Today I run my own AI products, so I live with the same questions you do: what is worth building, what it costs and whether people use it.",
     "I also share what I learn while building: what worked, what broke and what it cost.",
   ],
-  // Story photos, shown as one row in date order.
+  // Story photos, shown as one row in date order (2018, 2019, 2019, 2021). Captions have no dates, as asked.
   story: [
-    { image: "cohort", caption: "Startup cohort, Islamabad, 2018" },
-    { image: "team", caption: "NerdWare Tech, 2019" },
-    { image: "event", caption: "With the NerdWare Tech team at LIFT Pakistan, 2019" },
-    { image: "launch", caption: "At a product launch, 2021" },
+    { image: "cohort", caption: "Startup cohort, Islamabad" },
+    { image: "team", caption: "NerdWare Tech" },
+    { image: "event", caption: "With the NerdWare Tech team at LIFT Pakistan" },
+    { image: "launch", caption: "At a product launch" },
   ] as const,
 };
 

@@ -634,7 +634,7 @@ export function About() {
         )}
         <PhotoRow
           items={about.story}
-          label="Photos from 2018 to 2021"
+          label="Story photos"
           className="mt-10 sm:mt-16"
         />
       </div>
