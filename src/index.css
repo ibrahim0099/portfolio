@@ -77,6 +77,9 @@
   h1, h2, h3, .btn {
     font-kerning: normal;
   }
+  .on-dark :focus-visible {
+    outline-color: var(--color-paper);
+  }
   ::selection {
     background: rgb(31 63 191 / 0.18);
   }
@@ -104,31 +107,10 @@
   }
 }
 
-/* Hero: soft vertical ribs and a blue glow behind the portrait, fading out toward the text. */
-.hero-bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 45% 60% at 50% 88%, rgb(31 63 191 / 0.13), transparent 70%),
-    repeating-linear-gradient(90deg, rgb(31 63 191 / 0.075) 0 1px, transparent 1px 11px);
-  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 85%, #000 25%, transparent 80%);
-  mask-image: radial-gradient(ellipse 80% 55% at 50% 85%, #000 25%, transparent 80%);
-}
-@media (min-width: 1024px) {
-  .hero-bg::before {
-    background:
-      radial-gradient(ellipse 30% 60% at 80% 70%, rgb(31 63 191 / 0.13), transparent 70%),
-      repeating-linear-gradient(90deg, rgb(31 63 191 / 0.075) 0 1px, transparent 1px 11px);
-    -webkit-mask-image: radial-gradient(ellipse 50% 95% at 82% 60%, #000 30%, transparent 78%);
-    mask-image: radial-gradient(ellipse 50% 95% at 82% 60%, #000 30%, transparent 78%);
-  }
-}
 /* Desktop hero must fit one laptop screen, so the headline also scales with screen height. */
 @media (min-width: 1024px) {
   .hero-title {
-    font-size: clamp(3.25rem, min(5.4vw, 9.2vh), 5rem);
+    font-size: clamp(3.25rem, min(5.2vw, 9.2vh), 4.625rem);
   }
 }
 /* About: story photos share one height and are never cropped.
@@ -152,8 +134,78 @@
     scroll-padding-inline: 2rem;
   }
 }
-.hero-halo {
-  background: linear-gradient(180deg, #d9e1f8 0%, #e6eaf6 70%, #ebeef6 100%);
+/* Hero: product screenshots in small windows around the portrait.
+   Front windows only sit over the lower 28% of the photo (shirt), so they never cover the face. */
+.hero-cutout {
+  /* Soften the photo's cut left and right edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.win {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid rgb(20 22 26 / 0.14);
+  border-radius: 0.625rem;
+  background: var(--color-card);
+  box-shadow: 0 12px 28px -16px rgb(20 22 26 / 0.35);
+}
+.win-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 14px;
+  padding: 0 7px;
+  border-bottom: 1px solid rgb(20 22 26 / 0.1);
+  background: #f1ede6;
+}
+.win-bar i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(20 22 26 / 0.22);
+}
+.win-a {
+  display: none;
+  z-index: 0;
+  top: 9%;
+  right: -12%;
+  width: 50%;
+}
+.win-b {
+  z-index: 20;
+  left: -2%;
+  bottom: 4%;
+  width: 44%;
+}
+.win-c {
+  z-index: 20;
+  right: -2%;
+  bottom: 11%;
+  width: 40%;
+}
+@media (min-width: 1024px) {
+  .win-a {
+    display: block;
+    right: -4%;
+  }
+  .win-b {
+    left: -4%;
+    width: 42%;
+  }
+  .win-c {
+    right: -2%;
+  }
+}
+@media (min-width: 1400px) {
+  .win-a {
+    right: -10%;
+  }
+  .win-b {
+    left: -6%;
+  }
+  .win-c {
+    right: -6%;
+  }
 }
 
 /* Logo: the spark turns a quarter on hover. */
@@ -180,7 +232,7 @@
 @layer components {
   /* One vertical rhythm for every section */
   .section-y {
-    padding-block: clamp(4rem, 2.75rem + 4vw, 6.5rem);
+    padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
   }
   .section-gap {
     margin-top: clamp(2.25rem, 1.6rem + 2.2vw, 3.5rem);
@@ -219,6 +271,60 @@
     height: 3.75rem;
     padding: 0 2rem;
     font-size: 1.1875rem;
+  }
+  /* Second button: same size as the main one, outline style */
+  .btn-outline,
+  .btn-outline:hover {
+    background: transparent;
+    color: var(--color-ink);
+    border: 1.5px solid rgb(20 22 26 / 0.3);
+  }
+  .btn-outline:hover {
+    border-color: var(--color-ink);
+  }
+  .btn-outline-dark,
+  .btn-outline-dark:hover {
+    background: transparent;
+    color: var(--color-paper);
+    border: 1.5px solid rgb(246 243 238 / 0.4);
+  }
+  .btn-outline-dark:hover {
+    border-color: var(--color-paper);
+  }
+  /* Community link not open yet: looks like the button, cannot be clicked */
+  .btn-soon,
+  .btn-soon:hover {
+    cursor: default;
+    border-style: dashed;
+    border-color: rgb(20 22 26 / 0.3);
+  }
+  .btn-outline-dark.btn-soon,
+  .btn-outline-dark.btn-soon:hover {
+    border-color: rgb(246 243 238 / 0.4);
+  }
+  /* On narrow screens the "Opening soon" label may move to a second line inside the button */
+  @media (max-width: 559px) {
+    .btn-soon {
+      flex-wrap: wrap;
+      row-gap: 0.25rem;
+      height: auto !important;
+      min-height: 3.75rem;
+      padding-block: 0.6rem;
+      white-space: normal;
+    }
+  }
+  .soon-pill {
+    border-radius: 999px;
+    padding: 0.3rem 0.6rem;
+    background: rgb(31 63 191 / 0.1);
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .btn-outline-dark .soon-pill {
+    background: rgb(246 243 238 / 0.14);
+    color: var(--color-paper);
   }
   .text-link {
     color: var(--color-accent);

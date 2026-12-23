@@ -1,3 +1,5 @@
+import { tagline } from "../content";
+
 /**
  * "iR" monogram. The dot of the i is a small spark: the AI part sits on top of
  * a plain, solid build. Same drawing as public/favicon.svg.
@@ -28,7 +30,7 @@ export default function Logo() {
       <span className="leading-tight max-[379px]:sr-only">
         <span className="block text-[1rem] font-bold tracking-[-0.02em]">Ibrahim Ramzan</span>
         <span className="sr-only">, </span>
-        <span className="hidden text-[0.75rem] font-medium text-muted min-[480px]:block">AI consultant &amp; builder</span>
+        <span className="hidden text-[0.75rem] font-medium text-muted min-[480px]:block">{tagline}</span>
       </span>
     </span>
   );

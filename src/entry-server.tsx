@@ -9,3 +9,6 @@ export function render() {
     </StrictMode>,
   );
 }
+
+// Read by scripts/prerender.mjs to stop a production build without the community link.
+export { COMMUNITY_URL } from "./content";

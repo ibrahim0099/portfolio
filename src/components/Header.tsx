@@ -31,7 +31,7 @@ export default function Header() {
         <a href="#top" className="logo-link mr-auto rounded-xl" onClick={() => setOpen(false)}>
           <Logo />
         </a>
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-7 text-[0.9375rem] font-medium text-ink/70">
             {nav.map((item) => (
               <li key={item.href}>
@@ -42,12 +42,12 @@ export default function Header() {
             ))}
           </ul>
         </nav>
-        <a href={BOOKING_URL} className="btn btn-sm md:ml-6">
+        <a href={BOOKING_URL} className="btn btn-sm lg:ml-6">
           Book a call
         </a>
         <button
           type="button"
-          className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-full md:hidden"
+          className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-full lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -58,7 +58,7 @@ export default function Header() {
           </svg>
         </button>
       </div>
-      <nav id="mobile-nav" aria-label="Mobile" hidden={!open} className="border-t border-line md:hidden">
+      <nav id="mobile-nav" aria-label="Mobile" hidden={!open} className="border-t border-line lg:hidden">
         <ul className="mx-auto max-w-7xl px-5 py-2">
           {nav.map((item) => (
             <li key={item.href}>

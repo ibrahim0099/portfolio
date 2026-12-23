@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import Header from "./components/Header";
-import { About, BuiltStrip, FinalCta, Footer, Hero, Problems, Services, Steps, Videos, WideBreak, Work } from "./components/Sections";
+import { About, Building, Business, FinalCta, Footer, Hero, Learn, Paths, Videos } from "./components/Sections";
 
 /** Fades in blocks below the first screen. Does nothing when reduced motion is on. */
 function useReveal() {
@@ -38,12 +38,10 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
-        <BuiltStrip />
-        <Problems />
-        <Services />
-        <Steps />
-        <Work />
-        <WideBreak />
+        <Paths />
+        <Building />
+        <Learn />
+        <Business />
         <About />
         <Videos />
         <FinalCta />

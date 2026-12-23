@@ -49,3 +49,4 @@ export const images = {
   lookscraft: img(lcSm, 680, lcLg, 1352, 1352, 688, "Screenshot of the LooksCraft website"),
   orzaqo: img(ozSm, 680, ozLg, 1352, 1352, 688, "Screenshot of the Orzaqo website"),
 };
+export type ImageKey = keyof typeof images;

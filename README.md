@@ -24,6 +24,19 @@ npm run preview  # serve the production build
 | `index.html` | Page title, description, share tags and structured data |
 | `public/` | Share image (`og.jpg`), icons, font, `robots.txt`, `sitemap.xml` |
 
+## Community link
+
+`COMMUNITY_URL` in `src/content.ts` holds the address of the free Skool community. While it is empty,
+every "Join the free community" button shows "Opening soon" and cannot be clicked. A production build
+on Vercel (`VERCEL_ENV=production`) fails while it is empty, so the site cannot go live without it.
+Preview builds still work.
+
+## Photos of me at work
+
+`workingPhotos` in `src/content.ts` takes up to three real photos of Ibrahim building, explaining or
+recording. Add each file to `src/images.ts` first, then list it with a caption. Nothing shows while the
+list is empty. Never use stock or AI-made photos.
+
 ## Videos section
 
 The Videos section is built but stays hidden until `videos` in `src/content.ts` has at least three entries:
