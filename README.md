@@ -24,6 +24,13 @@ npm run preview  # serve the production build
 | `index.html` | Page title, description, share tags and structured data |
 | `public/` | Share image (`og.jpg`), icons, font, `robots.txt`, `sitemap.xml` |
 
+## Search engines and AI assistants
+
+- `public/robots.txt` lets every crawler in, and names the AI ones (ChatGPT, Claude, Perplexity, Google, Bing, Apple and others).
+- `src/site-data.ts` builds three things from the page copy at build time, so they always match the page:
+  the JSON-LD structured data in `index.html`, `/llms.txt` (a Markdown summary for AI assistants) and `/sitemap.xml`.
+- `public/site.webmanifest`, the icons and `public/404.html` are static.
+
 ## Community link
 
 `COMMUNITY_URL` in `src/content.ts` holds the address of the free Skool community. While it is empty,
