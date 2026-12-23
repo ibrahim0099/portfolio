@@ -15,17 +15,48 @@ export const hero = {
   headlineAccent: "pays off",
   headlineEnd: ".",
   text: "I'm Ibrahim, an AI consultant and builder. I help you decide what to automate and what to leave alone. Then I build it.",
-  primary: "Book a call",
+  primary: "Book a free call",
   secondary: "See what I've built",
+  // The booking page (cal.com/ibrahim-ramzan) offers free 15 and 30 minute calls.
+  note: "Free call, 15 or 30 minutes. If AI is the wrong answer, I'll tell you.",
+  // Proof row. Every line here must stay true: no invented numbers.
+  proof: [
+    { big: "Since 2019", small: "building software for businesses" },
+    { big: "3 AI products", small: "built and running today" },
+    { big: "No hand-offs", small: "you work directly with the builder" },
+  ],
+};
+
+export const builtStrip = {
+  label: "Built and running",
+  names: ["VirtualTry", "LooksCraft", "Orzaqo"],
 };
 
 export const problems = {
   title: "Is this you?",
-  items: [
+  intro: "Some of these are costing you money today. Others are coming fast, and most teams have not noticed yet.",
+  todayLabel: "Today",
+  today: [
     "Your team answers the same questions every day.",
     "Leads come in and nobody follows up in time.",
     "You pay for AI tools and nothing has really changed.",
+    "Your staff paste customer data into free AI tools. Nobody knows where it ends up.",
+    "Your chatbot sounds sure even when it is wrong, and you still have to honour what it said.",
+    "Your information sits in a dozen tools, so any AI you add only sees part of the picture.",
   ],
+  nextLabel: "Coming next",
+  next: [
+    "Customers ask AI assistants who to buy from. Your business does not come up.",
+    "AI agents will compare, book and buy for your customers. Your website cannot talk to them yet.",
+    "Your team will work next to AI agents. Nobody has decided what those agents are allowed to touch.",
+  ],
+  ctaText: "Sound familiar? Bring the one that hurts most.",
+  ctaButton: "Book a free call",
+};
+
+export const stepsCta = {
+  text: "Step one is a free 15 minute call.",
+  button: "Book it now",
 };
 
 export const services = {
@@ -106,7 +137,8 @@ export const MIN_VIDEOS_TO_SHOW = 3;
 
 export const finalCta = {
   title: "Bring the problem. I'll bring the plan.",
-  button: "Book a call",
+  button: "Book a free call",
+  note: "Free call, 15 or 30 minutes. You talk to me, not a sales team.",
 };
 
 export const socials = [

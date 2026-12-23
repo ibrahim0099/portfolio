@@ -3,6 +3,7 @@ import {
   BOOKING_URL,
   YOUTUBE_URL,
   about,
+  builtStrip,
   breakLine,
   finalCta,
   hero,
@@ -11,12 +12,13 @@ import {
   services,
   socials,
   steps,
+  stepsCta,
   videos,
   work,
 } from "../content";
 import { images, type Img } from "../images";
 
-const container = "mx-auto w-full max-w-6xl px-5 sm:px-8";
+const container = "mx-auto w-full max-w-7xl px-5 sm:px-8";
 
 function Picture({ img, sizes, className, priority = false }: { img: Img; sizes: string; className?: string; priority?: boolean }) {
   return (
@@ -47,12 +49,20 @@ function Arrow() {
   );
 }
 
+function ArrowRight() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" />
+    </svg>
+  );
+}
+
 function Section({ id, title, children, intro }: { id?: string; title: string; intro?: ReactNode; children: ReactNode }) {
   const headingId = `${id ?? title.toLowerCase().replace(/[^a-z]+/g, "-")}-title`;
   return (
     <section id={id} aria-labelledby={headingId} className="py-16 sm:py-28">
       <div className={container}>
-        <h2 id={headingId} data-reveal className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
+        <h2 id={headingId} data-reveal className="max-w-3xl text-4xl font-bold leading-[1.03] tracking-[-0.035em] sm:text-5xl lg:text-6xl">
           {title}
         </h2>
         {intro}
@@ -64,44 +74,113 @@ function Section({ id, title, children, intro }: { id?: string; title: string; i
 
 export function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-title" className="overflow-hidden border-b border-line">
-      <div className={`${container} grid items-end gap-12 pt-12 sm:pt-16 md:grid-cols-[1.3fr_0.7fr] md:gap-10 md:pt-0`}>
-        <div className="md:self-center md:py-24">
-          <h1 id="hero-title" className="text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[4.5rem] xl:text-[4.75rem]">
+    <section id="top" aria-labelledby="hero-title" className="hero-bg relative overflow-hidden border-b border-line">
+      <div className={`${container} relative grid items-end gap-10 pt-10 sm:pt-14 md:grid-cols-[1.25fr_0.75fr] md:gap-6 md:pt-0`}>
+        <div className="flex flex-col md:self-center md:py-14 lg:py-16">
+          <h1 id="hero-title" className="text-[2.9rem] font-bold leading-[1.0] tracking-[-0.045em] sm:text-[4rem] lg:text-[4.6rem] xl:text-[5rem]">
             {hero.headlineStart}
             <span className="text-accent">{hero.headlineAccent}</span>
             {hero.headlineEnd}
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted sm:mt-8 sm:text-xl">{hero.text}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 sm:mt-10">
-            <a href={BOOKING_URL} className="btn btn-lg">
+          <p className="mt-6 max-w-xl text-lg text-muted sm:mt-7 sm:text-xl">{hero.text}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 sm:mt-9">
+            <a href={BOOKING_URL} className="btn btn-xl">
               {hero.primary}
+              <ArrowRight />
             </a>
             <a href="#work" className="text-link">
               {hero.secondary}
             </a>
           </div>
+          <p className="mt-4 text-base text-muted">{hero.note}</p>
+          {/* Proof row: shown under the buttons on phones, above the headline from tablet up */}
+          <dl className="mt-10 grid grid-cols-1 gap-4 border-t border-line pt-6 min-[480px]:grid-cols-3 md:order-first md:mt-0 md:mb-8 md:border-0 md:pt-0">
+            {hero.proof.map((p) => (
+              <div key={p.big} className="flex flex-col-reverse justify-end">
+                <dt className="mt-1 text-[0.9375rem] leading-snug text-muted">{p.small}</dt>
+                <dd className="text-[1.375rem] font-bold leading-tight tracking-[-0.03em] sm:text-2xl lg:text-[1.75rem]">{p.big}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        {/* Cut-out portrait sits on a neutral arch. Its bottom edge lines up with the section edge. */}
-        <div className="relative mx-auto w-full max-w-[400px] md:max-w-[500px] md:pt-12">
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 top-[22%] rounded-t-full bg-sand" />
-          <Picture img={images.hero} sizes="(min-width: 768px) 500px, 400px" priority className="relative block h-auto w-full" />
+        {/* Cut-out portrait on a soft blue halo. Its bottom edge lines up with the section edge. */}
+        <div className="relative mx-auto w-full max-w-[420px] md:-mr-4 md:max-w-none md:pt-10 lg:-mr-10 lg:w-[108%]">
+          <div aria-hidden="true" className="hero-halo absolute inset-x-[2%] bottom-0 top-[20%] rounded-t-full" />
+          <Picture img={images.hero} sizes="(min-width: 1024px) 560px, (min-width: 768px) 45vw, 420px" priority className="relative block h-auto w-full" />
         </div>
       </div>
     </section>
   );
 }
 
+export function BuiltStrip() {
+  return (
+    <div className="border-b border-line bg-card">
+      <div className={`${container} flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:gap-10 sm:py-7`}>
+        <p className="shrink-0 text-sm font-semibold uppercase tracking-[0.12em] text-muted">{builtStrip.label}</p>
+        <ul className="flex flex-wrap items-center gap-x-8 gap-y-2 sm:gap-x-14">
+          {builtStrip.names.map((n) => (
+            <li key={n}>
+              <a href="#work" className="text-2xl font-bold tracking-[-0.03em] text-ink/75 transition-colors hover:text-ink sm:text-[1.75rem]">
+                {n}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function CallBlock({ text, button, note }: { text: string; button: string; note?: string }) {
+  return (
+    <div data-reveal className="mt-12 flex flex-col gap-5 rounded-[1.25rem] border border-line bg-card p-7 sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+      <div>
+        <p className="text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-[1.75rem]">{text}</p>
+        {note && <p className="mt-2 text-base text-muted">{note}</p>}
+      </div>
+      <a href={BOOKING_URL} className="btn btn-lg shrink-0 self-start sm:self-auto">
+        {button}
+        <ArrowRight />
+      </a>
+    </div>
+  );
+}
+
 export function Problems() {
   return (
-    <Section id="is-this-you" title={problems.title}>
-      <ul className="grid gap-4 md:grid-cols-3 md:gap-5">
-        {problems.items.map((p) => (
-          <li key={p} data-reveal className="card p-7 text-xl font-medium leading-snug tracking-[-0.01em] sm:p-8 sm:text-[1.375rem]">
+    <Section
+      id="is-this-you"
+      title={problems.title}
+      intro={
+        <p data-reveal className="mt-5 max-w-2xl text-lg text-muted sm:text-xl">
+          {problems.intro}
+        </p>
+      }
+    >
+      <h3 data-reveal className="mb-5 flex items-center gap-4 text-sm font-semibold uppercase tracking-[0.12em] text-muted">
+        {problems.todayLabel}
+        <span aria-hidden="true" className="h-px flex-1 bg-line" />
+      </h3>
+      <ul className="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
+        {problems.today.map((p) => (
+          <li key={p} data-reveal className="card p-7 text-xl font-medium leading-snug tracking-[-0.01em] sm:p-8">
             {p}
           </li>
         ))}
       </ul>
+      <h3 data-reveal className="mb-5 mt-12 flex items-center gap-4 text-sm font-semibold uppercase tracking-[0.12em] text-muted sm:mt-14">
+        {problems.nextLabel}
+        <span aria-hidden="true" className="h-px flex-1 bg-line" />
+      </h3>
+      <ul className="grid gap-4 md:grid-cols-3 md:gap-5">
+        {problems.next.map((p) => (
+          <li key={p} data-reveal className="rounded-[1.25rem] bg-ink p-7 text-xl font-medium leading-snug tracking-[-0.01em] text-paper sm:p-8">
+            {p}
+          </li>
+        ))}
+      </ul>
+      <CallBlock text={problems.ctaText} button={problems.ctaButton} note={hero.note} />
     </Section>
   );
 }
@@ -134,6 +213,7 @@ export function Steps() {
           </li>
         ))}
       </ol>
+      <CallBlock text={stepsCta.text} button={stepsCta.button} />
     </Section>
   );
 }
@@ -184,7 +264,7 @@ export function About() {
       <div className={container}>
         <div className="grid gap-10 md:grid-cols-[5fr_6fr] md:gap-14 lg:gap-20">
           <div data-reveal className="md:order-2 md:self-center">
-            <h2 id="about-title" className="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl">
+            <h2 id="about-title" className="text-4xl font-bold leading-[1.03] tracking-[-0.035em] sm:text-5xl">
               {about.title}
             </h2>
             <div className="mt-8 space-y-5 text-muted sm:text-[1.1875rem]">
@@ -260,12 +340,14 @@ export function FinalCta() {
       <div className={container}>
         <div data-reveal className="grid items-end overflow-hidden rounded-[1.75rem] border border-line bg-sand md:grid-cols-[1.2fr_0.8fr]">
           <div className="px-7 pb-4 pt-12 sm:px-12 sm:pt-16 md:self-center md:py-16 lg:px-16">
-            <h2 id="cta-title" className="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
+            <h2 id="cta-title" className="text-4xl font-bold leading-[1.03] tracking-[-0.035em] sm:text-5xl lg:text-6xl">
               {finalCta.title}
             </h2>
-            <a href={BOOKING_URL} className="btn btn-lg mt-8 sm:mt-10">
+            <a href={BOOKING_URL} className="btn btn-xl mt-8 sm:mt-10">
               {finalCta.button}
+              <ArrowRight />
             </a>
+            <p className="mt-4 text-base text-muted">{finalCta.note}</p>
           </div>
           <Picture img={images.cta} sizes="(min-width: 768px) 400px, 320px" className="mx-auto block h-auto w-full max-w-[320px] md:max-w-[400px]" />
         </div>
@@ -285,7 +367,7 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-6 gap-y-1 text-base">
             {socials.map((s) => (
               <li key={s.label}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer me" className="inline-block py-2 text-muted underline-offset-4 transition-colors hover:text-ink hover:underline">
+                <a href={s.url} target="_blank" rel="noopener noreferrer me" className="inline-block min-w-6 py-2 text-center text-muted underline-offset-4 transition-colors hover:text-ink hover:underline">
                   {s.label}
                   <NewTab />
                 </a>

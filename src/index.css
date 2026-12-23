@@ -78,6 +78,46 @@
   }
 }
 
+/* Hero: soft vertical ribs and a blue glow behind the portrait, fading out toward the text. */
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 45% 60% at 50% 88%, rgb(31 63 191 / 0.13), transparent 70%),
+    repeating-linear-gradient(90deg, rgb(31 63 191 / 0.075) 0 1px, transparent 1px 11px);
+  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 85%, #000 25%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 55% at 50% 85%, #000 25%, transparent 80%);
+}
+@media (min-width: 768px) {
+  .hero-bg::before {
+    background:
+      radial-gradient(ellipse 30% 60% at 80% 70%, rgb(31 63 191 / 0.13), transparent 70%),
+      repeating-linear-gradient(90deg, rgb(31 63 191 / 0.075) 0 1px, transparent 1px 11px);
+    -webkit-mask-image: radial-gradient(ellipse 50% 95% at 82% 60%, #000 30%, transparent 78%);
+    mask-image: radial-gradient(ellipse 50% 95% at 82% 60%, #000 30%, transparent 78%);
+  }
+}
+.hero-halo {
+  background: linear-gradient(180deg, #d9e1f8 0%, #e6eaf6 70%, #ebeef6 100%);
+}
+
+/* Logo: the spark turns a quarter on hover. */
+.logo-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo-spark {
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .logo-link:hover .logo-spark,
+  .logo-link:focus-visible .logo-spark {
+    transform: rotate(90deg) scale(1.15);
+  }
+}
+
 @layer components {
   .btn {
     display: inline-flex;
@@ -104,6 +144,11 @@
     height: 3.5rem;
     padding: 0 1.9rem;
     font-size: 1.125rem;
+  }
+  .btn-xl {
+    height: 3.75rem;
+    padding: 0 2rem;
+    font-size: 1.1875rem;
   }
   .text-link {
     color: var(--color-accent);

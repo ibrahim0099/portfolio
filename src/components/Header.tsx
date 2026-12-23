@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BOOKING_URL, nav } from "../content";
+import Logo from "./Logo";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -13,9 +14,9 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/92 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-5 sm:px-8">
-        <a href="#top" className="mr-auto text-[1.0625rem] font-semibold tracking-tight" onClick={() => setOpen(false)}>
-          Ibrahim Ramzan
+      <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center gap-3 px-5 sm:px-8">
+        <a href="#top" className="logo-link mr-auto rounded-xl" onClick={() => setOpen(false)}>
+          <Logo />
         </a>
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-8 text-base text-muted">
@@ -45,7 +46,7 @@ export default function Header() {
         </button>
       </div>
       <nav id="mobile-nav" aria-label="Mobile" hidden={!open} className="border-t border-line md:hidden">
-        <ul className="mx-auto max-w-6xl px-5 py-2">
+        <ul className="mx-auto max-w-7xl px-5 py-2">
           {nav.map((item) => (
             <li key={item.href}>
               <a href={item.href} className="block py-3 text-lg" onClick={() => setOpen(false)}>
